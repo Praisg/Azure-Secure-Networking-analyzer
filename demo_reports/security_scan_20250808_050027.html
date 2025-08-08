@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Azure Security Scan Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { background-color: #f0f0f0; padding: 20px; border-radius: 5px; }
+        .summary { background-color: #e8f4fd; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .issue { border-left: 4px solid #ddd; padding: 10px; margin: 10px 0; }
+        .critical { border-left-color: #d32f2f; }
+        .high { border-left-color: #f57c00; }
+        .medium { border-left-color: #fbc02d; }
+        .low { border-left-color: #388e3c; }
+        .severity { font-weight: bold; }
+        .resource { color: #666; }
+        .fix { background-color: #fff3cd; padding: 10px; border-radius: 3px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Azure Security Scan Report</h1>
+        <p><strong>Generated:</strong> 2025-08-08 05:00:27</p>
+    </div>
+
+    <div class="summary">
+        <h2>Summary</h2>
+        <p><strong>Total Issues:</strong> 10</p>
+        <p><strong>Critical Issues:</strong> 1</p>
+        <p><strong>High Issues:</strong> 6</p>
+        <p><strong>Medium Issues:</strong> 3</p>
+        <p><strong>Low Issues:</strong> 0</p>
+    </div>
+<h2>NSG</h2><p><strong>Issues Found:</strong> 3</p>
+    <div class="issue critical">
+        <h3>🚨 NSG production-nsg allows internet access to critical port(s)</h3>
+        <p><span class="severity">Severity:</span> CRITICAL</p>
+        <p><span class="resource">Resource:</span> production-nsg</p>
+        <p>Rule "allow-ssh" in NSG "production-nsg" allows inbound traffic from internet to critical port(s): 22</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Restrict access to port 22 from specific IP ranges only, not from internet (0.0.0.0/0)
+        </div>
+    </div>
+
+    <div class="issue high">
+        <h3>⚠️ NSG production-nsg has overly broad port range</h3>
+        <p><span class="severity">Severity:</span> HIGH</p>
+        <p><span class="resource">Resource:</span> production-nsg</p>
+        <p>Rule "allow-web" in NSG "production-nsg" allows traffic to a broad port range: 80-443</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Restrict port range in rule "allow-web" to specific required ports only
+        </div>
+    </div>
+
+    <div class="issue medium">
+        <h3>⚡ NSG production-nsg missing default deny rule</h3>
+        <p><span class="severity">Severity:</span> MEDIUM</p>
+        <p><span class="resource">Resource:</span> production-nsg</p>
+        <p>NSG "production-nsg" does not have a default deny rule for inbound traffic</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Add a default deny rule (priority 4096) to NSG "production-nsg" for inbound traffic
+        </div>
+    </div>
+<h2>PUBLIC_IPS</h2><p><strong>Issues Found:</strong> 2</p>
+    <div class="issue high">
+        <h3>⚠️ Public IP attached to sensitive resource</h3>
+        <p><span class="severity">Severity:</span> HIGH</p>
+        <p><span class="resource">Resource:</span> web-server-ip</p>
+        <p>Public IP "web-server-ip" is attached to a sensitive resource type: Microsoft.Compute/virtualMachines</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Consider removing public IP from Microsoft.Compute/virtualMachines or use private endpoints instead
+        </div>
+    </div>
+
+    <div class="issue medium">
+        <h3>⚡ Unused Public IP detected</h3>
+        <p><span class="severity">Severity:</span> MEDIUM</p>
+        <p><span class="resource">Resource:</span> unused-ip</p>
+        <p>Public IP "unused-ip" is not attached to any resource</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Remove unused Public IP "unused-ip" to reduce costs and attack surface
+        </div>
+    </div>
+<h2>FIREWALLS</h2><p><strong>Issues Found:</strong> 1</p>
+    <div class="issue high">
+        <h3>⚠️ Azure Firewall production-firewall has no policy</h3>
+        <p><span class="severity">Severity:</span> HIGH</p>
+        <p><span class="resource">Resource:</span> production-firewall</p>
+        <p>Azure Firewall "production-firewall" is not associated with any firewall policy</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Create and associate a firewall policy with Azure Firewall "production-firewall"
+        </div>
+    </div>
+<h2>ROUTE_TABLES</h2><p><strong>Issues Found:</strong> 1</p>
+    <div class="issue high">
+        <h3>⚠️ Route bypasses firewall</h3>
+        <p><span class="severity">Severity:</span> HIGH</p>
+        <p><span class="resource">Resource:</span> main-routes</p>
+        <p>Route "bypass-route" in Route Table "main-routes" routes traffic through Virtual Network Gateway, bypassing firewall</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Review route "bypass-route" to ensure it does not bypass security controls
+        </div>
+    </div>
+<h2>VMS</h2><p><strong>Issues Found:</strong> 2</p>
+    <div class="issue high">
+        <h3>⚠️ VM web-server has public IP</h3>
+        <p><span class="severity">Severity:</span> HIGH</p>
+        <p><span class="resource">Resource:</span> web-server</p>
+        <p>VM "web-server" has a public IP address which may expose it to the internet</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Consider removing public IP from VM web-server or restrict access with NSG rules
+        </div>
+    </div>
+
+    <div class="issue medium">
+        <h3>⚡ VM db-server has no NSG attached</h3>
+        <p><span class="severity">Severity:</span> MEDIUM</p>
+        <p><span class="resource">Resource:</span> db-server</p>
+        <p>VM "db-server" has no Network Security Group attached to its network interface</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Attach an NSG to VM db-server with appropriate security rules
+        </div>
+    </div>
+<h2>LOAD_BALANCERS</h2><p><strong>Issues Found:</strong> 1</p>
+    <div class="issue high">
+        <h3>⚠️ Load Balancer web-lb is internet-facing</h3>
+        <p><span class="severity">Severity:</span> HIGH</p>
+        <p><span class="resource">Resource:</span> web-lb</p>
+        <p>Load Balancer "web-lb" has a public IP and is exposed to the internet</p>
+        <div class="fix">
+            <strong>Fix Suggestion:</strong> Review Load Balancer web-lb security rules and consider using private endpoints
+        </div>
+    </div>
+
+</body>
+</html>
